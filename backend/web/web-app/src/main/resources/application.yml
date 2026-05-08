@@ -1,0 +1,82 @@
+server:
+  port: 8081
+
+
+spring:
+  sql:
+    init:
+      mode: never
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://192.168.10.101:3306/lease?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2b8
+    username: root
+    password: 'Yu.123456'
+    hikari:
+      connection-test-query: SELECT 1 # 自动检测连接
+      connection-timeout: 60000 #数据库连接超时时间,默认30秒
+      idle-timeout: 500000 #空闲连接存活最大时间，默认600000（10分钟）
+      max-lifetime: 540000 #此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认1800000即30分钟
+      maximum-pool-size: 12 #连接池最大连接数，默认是10
+      minimum-idle: 10 #最小空闲连接数量
+      pool-name: SPHHikariPool # 连接池名称
+  jackson:
+    time-zone: GMT+8
+
+  ai:
+    openai:
+      api-key: ${DASHSCOPE_API_KEY}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      chat:
+        options:
+          model: qwen-plus
+          temperature: 0.7
+      embedding:
+        options:
+          model: text-embedding-v4
+          dimensions: 1024
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    com.example.aidemo: debug
+    org.springframework.ai.model.tool: debug
+    org.springframework.ai.openai: debug
+    org.springframework.ai.chat.client: debug
+
+
+  #redis
+  data:
+    redis:
+      host: 192.168.10.101
+      port: 6379
+      database: 0
+
+
+rabbitmq:
+  host: 192.168.10.101
+  port: 5672
+  username: admin
+  password: admin123
+  virtual-host: /  # 虚拟主机，一般用默认的 /
+
+#用于打印框架生成的sql语句，便于调试
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+springdoc:
+  default-flat-param-object: true
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+
+# MinIO 配置
+minio:
+  endpoint: http://192.168.10.101:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: lease

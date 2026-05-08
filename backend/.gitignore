@@ -1,0 +1,20 @@
+# Maven 构建输出
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE 配置
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.swp
+.DS_Store
+
+# 配置文件中的敏感信息（可选）
+# application-local.yml
